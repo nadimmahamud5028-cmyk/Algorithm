@@ -4,23 +4,16 @@ int main()
 {
     int n, e;
     cin >> n >> e;
-    vector<vector<int>> adj_list(n);
+    vector<pair<int,int>> edge_list;
     while (e--)
     {
         int l, m;
         cin >> l >> m;
-        adj_list[m].push_back(l);
-        adj_list[l].push_back(m);
+        edge_list.push_back({l,m});
     }
-    for (int i = 0; i < n; i++)
+    for (auto x : edge_list)
     {
-        cout << i << '-' << " ";
-        for (auto x : adj_list[i])
-        {
-
-            cout << x << " ";
-        }
-        cout <<'\n';
+       cout << x.first << " " << x.second << '\n';
     }
     return 0;
 }

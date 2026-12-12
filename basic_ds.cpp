@@ -1,35 +1,26 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
 int main()
 {
-    int n,e;
-    cin >> n >>e;
-    int adj_mat[n][n];
-    memset(adj_mat,0,sizeof(adj_mat));
-    for(int i = 0;i<n;i++)
+    int n, e;
+    cin >> n >> e;
+    vector<vector<int>> adj_list(n);
+    while (e--)
     {
-        for(int j =0;j<n;j++)
-        {
-            if(i == j)
-            {
-                adj_mat[i][j] = 1;
-            }
-        }
-    }
-    for(int i=0;i<e;i++)
-    {
-        int l,m;
+        int l, m;
         cin >> l >> m;
-        adj_mat[l][m]=1;
-        adj_mat[m][l]=1;
+        adj_list[m].push_back(l);
+        adj_list[l].push_back(m);
     }
-    for(int i = 0;i<n;i++)
+    for (int i = 0; i < n; i++)
     {
-        for(int j =0;j<n;j++)
+        cout << i << '-' << " ";
+        for (auto x : adj_list[i])
         {
-            cout << adj_mat[i][j] << " ";
+
+            cout << x << " ";
         }
-        cout << '\n';
+        cout <<'\n';
     }
     return 0;
 }

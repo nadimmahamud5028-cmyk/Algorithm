@@ -35,6 +35,17 @@ int main()
         adj_list[m].push_back(l);
     }
     memset(vis, false, sizeof(vis));
-    bfs(0);
+    int src,dis;
+    cin >> src >> dis;
+
+    bfs(src);
+    if(vis[dis])
+    {
+        cout << "Yes" << '\n';
+    }
+    else
+    {
+        cout << "No" << '\n';
+    }
     return 0;
 }

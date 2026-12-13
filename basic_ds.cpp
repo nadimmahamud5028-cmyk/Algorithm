@@ -1,19 +1,40 @@
 #include <bits/stdc++.h>
 using namespace std;
+vector<int> adj_list[1005];
+bool vis[1005];
+void bfs(int src)
+{
+    queue<int> q;
+    q.push(src);
+    vis[src] = true;
+    while (!q.empty())
+    {
+        int par = q.front();
+        q.pop();
+        cout << par << " ";
+
+        for (int child : adj_list[par])
+        {
+            if (vis[child] == false)
+            {
+                q.push(child);
+                vis[child] = true;
+            }
+        }
+    }
+}
 int main()
 {
     int n, e;
     cin >> n >> e;
-    vector<pair<int,int>> edge_list;
     while (e--)
     {
         int l, m;
         cin >> l >> m;
-        edge_list.push_back({l,m});
+        adj_list[l].push_back(m);
+        adj_list[m].push_back(l);
     }
-    for (auto x : edge_list)
-    {
-       cout << x.first << " " << x.second << '\n';
-    }
+    memset(vis, false, sizeof(vis));
+    bfs(0);
     return 0;
 }

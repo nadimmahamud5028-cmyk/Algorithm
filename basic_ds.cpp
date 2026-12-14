@@ -2,6 +2,7 @@
 using namespace std;
 vector<int> adj_list[1001];
 int lev[1001];
+int parent[1001];
 bool vis[1001];
 void bfs(int src)
 {
@@ -20,6 +21,7 @@ void bfs(int src)
                 q.push(child);
                 vis[child] = true;
                 lev[child] = lev[par] + 1;
+                parent[child] = par;
             }
         }
     }
@@ -37,13 +39,21 @@ int main()
     }
     memset(vis, false, sizeof(vis));
     memset(lev, -1, sizeof(lev));
+    memset(parent, -1, sizeof(parent));
     int src, dis;
     cin >> src >> dis;
     bfs(src);
-    for (int i = 0; i < n; i++)
+    int node = dis;
+    vector<int>path;
+    while(node != -1)
     {
-        cout << i << "->" << lev[i] << '\n';
+        path.push_back(node);
+        node = parent[node];
     }
-    cout << lev[dis] << '\n';
+    reverse(path.begin(),path.end());
+    for(int x : path)
+    {
+        cout << x << " ";
+    }
     return 0;
 }

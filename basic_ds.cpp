@@ -1,24 +1,25 @@
 #include <bits/stdc++.h>
 using namespace std;
-vector<int> adj_list[1005];
-bool vis[1005];
+vector<int> adj_list[1001];
+int lev[1001];
+bool vis[1001];
 void bfs(int src)
 {
     queue<int> q;
     q.push(src);
+    lev[src] = 0;
     vis[src] = true;
     while (!q.empty())
     {
         int par = q.front();
         q.pop();
-        cout << par << " ";
-
         for (int child : adj_list[par])
         {
-            if (vis[child] == false)
+            if (!vis[child])
             {
                 q.push(child);
                 vis[child] = true;
+                lev[child] = lev[par] + 1;
             }
         }
     }
@@ -35,17 +36,14 @@ int main()
         adj_list[m].push_back(l);
     }
     memset(vis, false, sizeof(vis));
-    int src,dis;
+    memset(lev, -1, sizeof(lev));
+    int src, dis;
     cin >> src >> dis;
-
     bfs(src);
-    if(vis[dis])
+    for (int i = 0; i < n; i++)
     {
-        cout << "Yes" << '\n';
+        cout << i << "->" << lev[i] << '\n';
     }
-    else
-    {
-        cout << "No" << '\n';
-    }
+    cout << lev[dis] << '\n';
     return 0;
 }

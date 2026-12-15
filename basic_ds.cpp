@@ -19,18 +19,28 @@ bool valid(int i, int j)
     return true;
 }
 
-void dfs(int si, int sj)
+void bfs(int si, int sj)
 {
-    cout << si << " " << sj << '\n';
-    vis[si][sj] = true;
-    cout << '\n';
-    for (int i = 0; i < 4; i++)
+    queue<pair<int,int>>q;
+    q.push({si,sj});
+    vis[si][sj]=true;
+    while(!q.empty())
     {
-        int ci = si + d[i].first;
-        int cj = sj + d[i].second;
-        if (valid(ci, cj))
+        pair<int,int>par = q.front();
+        q.pop();
+        int par_i = par.first;
+        int par_j = par.second;
+        cout << par_i << " " << par_j << '\n';
+        for(int i =0;i<4;i++)
         {
-            dfs(ci, cj);
+            int ci,cj;
+            ci = par_i+d[i].first;
+            cj = par_j+d[i].second;
+            if(valid(ci,cj) && ! vis[ci][cj])
+            {
+                q.push({ci,cj});
+                vis[ci][cj]=true;
+            }
         }
     }
 }
@@ -52,7 +62,7 @@ int main()
 
     if (valid(si, sj))
     {
-        dfs(si, sj);
+        bfs(si, sj);
     }
 
     return 0;

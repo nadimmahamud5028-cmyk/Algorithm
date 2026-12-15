@@ -1,74 +1,39 @@
-#include <bits/stdc++.h>
+#include<bits/stdc++.h>
 using namespace std;
-
-int n, m;
-char grid[100][100];
-bool vis[100][100];
-int lev[100][100];
-vector<pair<int, int>> d = {{-1, 0}, {1, 0}, {0, 1}, {0, -1}};
-
-bool valid(int i, int j)
+vector<int>adj_list[1005];
+bool vis[1005];
+void dfs(int src)
 {
-    if (i < 0 || i >= n || j < 0 || j >= m)
+    vis[src]= true;
+    for(int child : adj_list[src])
     {
-        return false;
-    }
-    if (vis[i][j] || grid[i][j] == '#')
-    {
-        return false;
-    }
-    return true;
-}
-
-void bfs(int si, int sj)
-{
-    queue<pair<int, int>> q;
-    q.push({si, sj});
-    vis[si][sj] = true;
-    lev[si][sj] = 0;
-
-    while (!q.empty())
-    {
-        pair<int, int> par = q.front();
-        q.pop();
-        int par_i = par.first;
-        int par_j = par.second;
-
-        for (int i = 0; i < 4; i++)
+        if(!vis[child])
         {
-            int ci = par_i + d[i].first;
-            int cj = par_j + d[i].second;
-            if (valid(ci, cj))
-            {
-                q.push({ci, cj});
-                vis[ci][cj] = true;
-                lev[ci][cj] = lev[par_i][par_j] + 1;
-            }
+            dfs(child);
         }
     }
 }
-
 int main()
 {
-    cin >> n >> m;
-    for (int i = 0; i < n; i++)
+    int n,e;
+    cin >> n >> e;
+    while(e--)
     {
-        for (int j = 0; j < m; j++)
+        int l,m;
+        cin >> l >> m;
+        adj_list[l].push_back(m);
+        adj_list[m].push_back(l);
+    }
+    int cnt =0;
+    memset(vis,false,sizeof(vis));
+    for(int i =0;i<n;i++)
+    {
+        if(vis[i] == false)
         {
-            cin >> grid[i][j];
+            dfs(i);
+            cnt++;
         }
     }
-
-    int si, sj, di, dj;
-    cin >> si >> sj >> di >> dj;
-    memset(vis, false, sizeof(vis));
-    memset(lev, -1, sizeof(lev));
-
-    if (valid(si, sj))
-    {
-        bfs(si, sj);
-    }
-
-    cout << lev[di][dj] << '\n';
+    cout << cnt << '\n';
     return 0;
 }

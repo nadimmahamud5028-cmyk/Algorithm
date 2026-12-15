@@ -23,7 +23,7 @@ void dfs(int si, int sj)
 {
     cout << si << " " << sj << '\n';
     vis[si][sj] = true;
-
+    cout << '\n';
     for (int i = 0; i < 4; i++)
     {
         int ci = si + d[i].first;

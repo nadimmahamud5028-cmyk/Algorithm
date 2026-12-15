@@ -1,55 +1,47 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
-vector<int>adj_list[1005];
+vector<int> adj_list[1005];
 bool vis[1005];
 int parent[1005];
 bool cycle;
-void bfs(int src)
+void dfs(int src)
 {
-    queue<int>q;
-    q.push(src);
-    vis[src]=true;
-    while(!q.empty())
+    vis[src] = true;
+    for (int child : adj_list[src])
     {
-        int par = q.front();
-        q.pop();
-        for(int child : adj_list[par])
+        if (vis[child] && parent[src] != child)
         {
-            if(vis[child] && parent[par] != child)
-            {
-                cycle = true;
-            }
-            if(!vis[child])
-            {
-                q.push(child);
-                vis[child]=true;
-                parent[child]=par;
-            }
+            cycle = true;
+        }
+        if (!vis[child])
+        {
+            parent[child] = src;
+            dfs(child);
         }
     }
 }
 int main()
 {
-    int n,e;
+    int n, e;
     cin >> n >> e;
-    while(e--)
+    while (e--)
     {
-        int l,m;
+        int l, m;
         cin >> l >> m;
         adj_list[l].push_back(m);
         adj_list[m].push_back(l);
     }
-    memset(vis,false,sizeof(vis));
-    memset(parent,-1,sizeof(parent));
+    memset(vis, false, sizeof(vis));
+    memset(parent, -1, sizeof(parent));
     cycle = false;
-    for(int i=0;i<n;i++)
+    for (int i = 0; i < n; i++)
     {
-        if(!vis[i])
+        if (!vis[i])
         {
-            bfs(i);
+            dfs(i);
         }
     }
-    if(cycle)
+    if (cycle)
     {
         cout << "cycle detection" << '\n';
     }

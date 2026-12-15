@@ -2,14 +2,29 @@
 using namespace std;
 vector<int>adj_list[1005];
 bool vis[1005];
-void dfs(int src)
+int parent[1005];
+bool cycle;
+void bfs(int src)
 {
-    vis[src]= true;
-    for(int child : adj_list[src])
+    queue<int>q;
+    q.push(src);
+    vis[src]=true;
+    while(!q.empty())
     {
-        if(!vis[child])
+        int par = q.front();
+        q.pop();
+        for(int child : adj_list[par])
         {
-            dfs(child);
+            if(vis[child] && parent[par] != child)
+            {
+                cycle = true;
+            }
+            if(!vis[child])
+            {
+                q.push(child);
+                vis[child]=true;
+                parent[child]=par;
+            }
         }
     }
 }
@@ -24,16 +39,23 @@ int main()
         adj_list[l].push_back(m);
         adj_list[m].push_back(l);
     }
-    int cnt =0;
     memset(vis,false,sizeof(vis));
-    for(int i =0;i<n;i++)
+    memset(parent,-1,sizeof(parent));
+    cycle = false;
+    for(int i=0;i<n;i++)
     {
-        if(vis[i] == false)
+        if(!vis[i])
         {
-            dfs(i);
-            cnt++;
+            bfs(i);
         }
     }
-    cout << cnt << '\n';
+    if(cycle)
+    {
+        cout << "cycle detection" << '\n';
+    }
+    else
+    {
+        cout << "No cycle" << '\n';
+    }
     return 0;
 }

@@ -30,14 +30,36 @@ void bellman_ford()
             }
         }
     }
+    bool cycle = false;
+
+    for (auto ed : edge_list)
+    {
+        int a, b, c;
+        a = ed.a;
+        b = ed.b;
+        c = ed.c;
+        if (dis[a] != INT_MAX && dis[a] + c < dis[b])
+        {
+            cycle = true;
+            break;
+        }
+    }
+    if(cycle)
+    {
+        cout << "negative weight detected" << '\n';
+    }
+    else
+    {
+        cout << "no negative weight" << '\n';
+    }
 }
 
 int main()
 {
     cin >> n >> e;
-    for(int i=0;i<e;i++)
+    for (int i = 0; i < e; i++)
     {
-        
+
         int a, b, c;
         cin >> a >> b >> c;
         edge_list.push_back(edge(a, b, c));
